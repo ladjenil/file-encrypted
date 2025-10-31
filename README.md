@@ -1,0 +1,1 @@
+# Encrypted File Manager\nRun with Python server: python -m http.server 8000

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Encrypt File</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Encrypt File</h1>
+    <form id="encryptForm">
+      <input type="file" id="fileInput" />
+      <input type="password" id="password" placeholder="Enter Password" />
+      <button type="submit" class="btn">Encrypt</button>
+    </form>
+    <p id="status" class="status"></p>
+    <a href="index.html" class="back">⬅ Back</a>
+  </div>
+  <script src="js/utils-crypto.js"></script>
+  <script src="js/encrypt.js"></script>
+</body>
+</html>
