@@ -1,20 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SecureVault — File Manager</title>
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
-    <div class="container fade-in">
-      <h1>🔐 SecureVault</h1>
-      <p class="tagline">Encrypt & Decrypt your files securely — all in your browser</p>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SecureVault 2.0</title>
 
-      <div class="actions">
-        <a href="encrypt.html" class="btn">Encrypt File</a>
-        <a href="decrypt.html" class="btn secondary">Decrypt File</a>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Outfit:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="emoji">🔐</span>
+        <div>
+          <div class="title">SecureVault</div>
+          <div class="subtitle">Encrypt & decrypt files — private, client-side</div>
+        </div>
       </div>
-    </div>
-  </body>
+
+      <div class="controls">
+        <label class="theme-toggle">
+          <input id="themeToggle" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="leftpanel glass">
+        <nav class="tabs">
+          <button class="tab active" data-tab="encrypt">Encrypt</button>
+          <button class="tab" data-tab="decrypt">Decrypt</button>
+          <button class="tab" data-tab="manager">Files</button>
+        </nav>
+
+        <section class="panel info">
+          <h3>Quick</h3>
+          <p class="muted">Drag & drop a file, or pick one. Passwords never leave your browser.</p>
+        </section>
+
+        <section class="panel meter-wrap">
+          <div class="pw-label">Password strength</div>
+          <div class="meter">
+            <div id="pwMeter" class="meter-bar"></div>
+          </div>
+          <div id="pwText" class="pw-text muted">—</div>
+        </section>
+      </aside>
+
+      <section class="content">
+        <!-- ENCRYPT -->
+        <div id="encrypt" class="card view">
+          <h2>Encrypt file</h2>
+
+          <div id="dropZone" class="dropzone">
+            <div class="drop-inner">
+              <div class="big">Drop file here</div>
+              <div class="muted">or</div>
+              <input id="encFile" type="file" />
+              <label for="encFile" class="pickbtn">Choose file</label>
+            </div>
+          </div>
+
+          <input id="encPassword" type="password" placeholder="Enter password (min 6 chars)" class="input" />
+          <div class="actions-row">
+            <button id="doEncrypt" class="btn primary">Encrypt & Download (.enc)</button>
+            <button id="saveLocal" class="btn ghost">Save to Local Vault</button>
+          </div>
+
+          <p id="encStatus" class="status muted"></p>
+        </div>
+
+        <!-- DECRYPT -->
+        <div id="decrypt" class="card view hidden">
+          <h2>Decrypt file</h2>
+
+          <div class="dropzone">
+            <div class="drop-inner">
+              <div class="big">Drop your .enc file</div>
+              <div class="muted">or</div>
+              <input id="decFile" type="file" />
+              <label for="decFile" class="pickbtn">Choose .enc</label>
+            </div>
+          </div>
+
+          <input id="decPassword" type="password" placeholder="Password used to encrypt" class="input" />
+          <div class="actions-row">
+            <button id="doDecrypt" class="btn secondary">Decrypt & Download</button>
+            <button id="previewBtn" class="btn ghost">Decrypt & Preview</button>
+          </div>
+
+          <p id="decStatus" class="status muted"></p>
+
+          <div id="previewArea" class="preview hidden card small">
+            <div id="previewInfo" class="muted"></div>
+            <div id="previewContent"></div>
+            <div class="actions-row">
+              <a id="downloadPreview" class="btn primary" href="#">Download Original</a>
+              <button id="closePreview" class="btn ghost">Close</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MANAGER -->
+        <div id="manager" class="card view hidden">
+          <h2>Local Vault</h2>
+          <p class="muted">Encrypted files you saved locally (Indexed in browser)</p>
+
+          <div id="fileList" class="file-list"></div>
+
+          <p class="muted small">Files are stored only in your browser via <strong>localStorage</strong>. Use export to backup.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer muted">SecureVault • client-side only • built for demo</footer>
+  </div>
+
+  <script src="js/utils-crypto.js"></script>
+  <script src="js/app.js"></script>
+</body>
 </html>
