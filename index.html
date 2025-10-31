@@ -1,30 +1,20 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Encrypted File Manager</title>
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body>
-  <main class="container">
-    <header class="glass card header">
-      <h1>Encrypted File Manager</h1>
-      <p class="lead">Encrypt files in your browser and decrypt them on a separate page — no server needed.</p>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureVault — File Manager</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="container fade-in">
+      <h1>🔐 SecureVault</h1>
+      <p class="tagline">Encrypt & Decrypt your files securely — all in your browser</p>
 
-    <section class="grid">
-      <a class="card glass" href="encrypt.html">
-        <h2>Encrypt File</h2>
-        <p>Choose a file and a password to encrypt. Save the encrypted file locally.</p>
-      </a>
-      <a class="card glass" href="decrypt.html">
-        <h2>Decrypt File</h2>
-        <p>Upload an encrypted file and the password to reveal its contents locally.</p>
-      </a>
-    </section>
-
-    <footer class="muted">Built with Web Crypto API · Client-side only</footer>
-  </main>
-</body>
+      <div class="actions">
+        <a href="encrypt.html" class="btn">Encrypt File</a>
+        <a href="decrypt.html" class="btn secondary">Decrypt File</a>
+      </div>
+    </div>
+  </body>
 </html>
